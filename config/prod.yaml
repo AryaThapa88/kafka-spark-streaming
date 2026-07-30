@@ -1,0 +1,12 @@
+kafka:
+  bootstrap_servers: "kafka-broker-1:9092,kafka-broker-2:9092,kafka-broker-3:9092"
+  topic: "clickstream-events"
+  group_id: "spark-streaming-consumer-prod"
+  max_offsets_per_trigger: 50000
+
+spark:
+  executor_memory: "8g"
+
+output:
+  delta_path:      "s3a://my-datalake-prod/streaming/clickstream"
+  checkpoint_path: "s3a://my-datalake-prod/streaming/checkpoints"

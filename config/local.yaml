@@ -1,0 +1,12 @@
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topic: "clickstream-events"
+  group_id: "spark-streaming-consumer"
+  max_offsets_per_trigger: 10000
+
+spark:
+  executor_memory: "4g"
+
+output:
+  delta_path:      "/tmp/delta/clickstream"
+  checkpoint_path: "/tmp/delta/checkpoints"
